@@ -125,10 +125,12 @@ tasks {
             register("mod_description", modDesc)
             register("mod_authors", modAuthor)
             register("mod_license", modLicense)
+            register("minecraft_version_constraint", sc.properties["mod.mc_compat"])
             register("fabric_loader_version", sc.properties["deps.fabric_loader"])
             register("fabric_api_version", sc.properties["deps.fabric_api"])
             register("kotlin_version", sc.properties["deps.kotlin"])
-            register("minecraft_version_constraint", sc.properties["mod.mc_compat"])
+            register("corelibs_version", sc.properties["deps.corelibs"])
+            register("terrablender_version", sc.properties["deps.terrablender"])
         }
 
         filesMatching("fabric.mod.json") { expand(props) }
@@ -153,13 +155,6 @@ tasks {
     }
 }
 
-// Try excluding files from jars that don't need them (TODO: doesn't work, fix)
-sourceSets.main {
-    if (stonecutter.eval(stonecutter.current.version, ">=1.20.5")) {
-        java.exclude("**/CompoundTags.java")
-    }
-}
-
 publishMods {
     file = loomx.modJar.flatMap { it.archiveFile }
     modLoaders.add("fabric")
@@ -168,26 +163,26 @@ publishMods {
 
     modrinth {
         accessToken = providers.gradleProperty("modrinth_token")
-        projectId = "j6khQEIz"
+        projectId = "ts0kgmFt"
 
         minecraftVersions.addAll(compatibleVersions)
-        environment = CLIENT_OR_SERVER
+        environment = CLIENT_AND_SERVER
         // STABLE, BETA, ALPHA
-        type = BETA
+        type = STABLE
 
-        requires("fabric-api")
+        requires("fabric-api", "millies-core-libs")
     }
 
-    //    curseforge {
-    //        accessToken = providers.gradleProperty("curseforge_token")
-    //        projectId = "abcdefg"
-    //
-    //        minecraftVersions.addAll(compatibleVersions)
-    //        clientRequired = true
-    //        serverRequired = true
-    //        // STABLE, BETA, ALPHA
-    //        type = STABLE
-    //
-    //        requires("fabric-api")
-    //    }
+    curseforge {
+        accessToken = providers.gradleProperty("curseforge_token")
+        projectId = "1331266"
+
+        minecraftVersions.addAll(compatibleVersions)
+        clientRequired = true
+        serverRequired = true
+        // STABLE, BETA, ALPHA
+        type = STABLE
+
+        requires("fabric-api", "millies-core-libs")
+    }
 }
