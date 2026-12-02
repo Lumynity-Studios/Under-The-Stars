@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_authors}"],
+  "contributors": [
+    "JustDacia",
+    "BluSpring"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/under-the-stars",
+    "issues": "https://github.com/Lumynity-Studios/Under-The-Stars/issues",
+    "sources": "https://github.com/Lumynity-Studios/Under-The-Stars/"
+  },
+  "license": "${mod_license}",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.lumynitystudios.underthestars.UnderTheStars"
+    ],
+    "client": [
+      "net.lumynitystudios.underthestars.client.FabricClient"
+    ],
+    "fabric-datagen": [
+      "net.lumynitystudios"
+    ],
+    "modmenu": [
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "${minecraft_version_constraint}",
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": ">=${fabric_api_version}",
+    "fabric-language-kotlin": ">=${kotlin_version}",
+    "corelibs": "0.3.31b",
+    "terrablender": ">=${terrablender}"
+  },
+  "recommends": {
+    "modmenu": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/DPEw9DU2vT"
+      }
+    }
+  }
+}

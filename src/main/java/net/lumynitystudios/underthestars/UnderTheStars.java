@@ -1,0 +1,34 @@
+package net.lumynitystudios.underthestars;
+
+import net.fabricmc.api.ModInitializer;
+import net.justmili.mcl.v1.lib.util.ModUtil;
+import net.justmili.mcl.v1.lib.util.common.IdUtil;
+import net.lumynitystudios.underthestars.core.registries.EventRegistry;
+import net.minecraft.resources.ResourceLocation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class UnderTheStars implements ModInitializer {
+    public static final Logger LOGGER = LoggerFactory.getLogger(UnderTheStars.class);
+    public static final String ID_OLD = "underthestars";
+    public static final String ID = "under_the_stars";
+    public static final String NAME = "Under The Stars";
+    public static final String BUILD = "1.3.0";
+
+    @Override
+    public void onInitialize() {
+        ModUtil.specialInitMessage(LOGGER, NAME, ID, BUILD, ModUtil.VersionType.PUBLIC_RELEASE);
+
+        // Block reg
+        // Item reg
+        // Biome reg
+        EventRegistry.init();
+        // Sound reg
+        // Effect reg
+        // Tab reg
+    }
+
+    public static ResourceLocation asId(String path) {
+        return IdUtil.parse(ID, path);
+    }
+}
