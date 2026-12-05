@@ -36,7 +36,5 @@ object TabRegistry {
         })
     }
 
-    private fun register(name: String, icon: Supplier<ItemStack>, itemDisplay: DisplayItemsGenerator): ResourceKey<CreativeModeTab> {
-        return RegistryUtil.addCreativeTab(UnderTheStars.asId(name), icon, itemDisplay)
-    }
+    private fun register(name: String, icon: Supplier<ItemStack>, itemDisplay: DisplayItemsGenerator): ResourceKey<CreativeModeTab> = RegistryUtil.addCreativeTab(UnderTheStars.asId(name), icon, itemDisplay)
 }

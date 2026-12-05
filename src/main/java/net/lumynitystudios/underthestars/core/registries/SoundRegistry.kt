@@ -11,7 +11,5 @@ object SoundRegistry {
 
     @JvmField val CANDY_WRAPPING: SoundEvent = registerVariableRangeSoundEvent(UTSSoundIds.CANDY_WRAPPING)
 
-    private fun registerVariableRangeSoundEvent(id: ResourceLocation): SoundEvent {
-        return RegistryUtil.addVariableRangeSoundEvent(id)
-    }
+    private fun registerVariableRangeSoundEvent(id: ResourceLocation): SoundEvent = RegistryUtil.addVariableRangeSoundEvent(id)
 }

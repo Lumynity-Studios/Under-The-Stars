@@ -52,7 +52,5 @@ object BlockRegistry {
         SMORE = register(UTSBlockItemIds.SMORE, { properties: BlockBehaviour.Properties -> Smore(properties) })
     }
 
-    private fun register(id: BlockItemId, block: Function<BlockBehaviour.Properties, Block>): Block {
-        return RegistryUtil.addBlock(id.block().location(), block)
-    }
+    private fun register(id: BlockItemId, block: Function<BlockBehaviour.Properties, Block>): Block = RegistryUtil.addBlock(id.block().location(), block)
 }
