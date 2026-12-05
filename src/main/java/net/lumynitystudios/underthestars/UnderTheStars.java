@@ -20,8 +20,8 @@ public class UnderTheStars implements ModInitializer {
         ModUtil.specialInitMessage(LOGGER, NAME, ID, BUILD, ModUtil.VersionType.PUBLIC_RELEASE);
 
         BlockRegistry.init();
-        // Item reg
-        // Biome reg
+        ItemRegistry.init();
+        BiomeRegistry.init();
         EventRegistry.init();
         SoundRegistry.init();
         EffectRegistry.init();
