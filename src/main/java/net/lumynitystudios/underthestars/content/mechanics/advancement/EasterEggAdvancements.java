@@ -1,18 +1,17 @@
 package net.lumynitystudios.underthestars.content.mechanics.advancement;
 
+import net.justmili.mcl.v1.lib.util.Platform;
+import net.justmili.mcl.v1.lib.util.common.PlayerUtil;
+import net.justmili.mcl.v1.lib.util.common.TickUtil;
+import net.lumynitystudios.underthestars.core.references.UTSAdvIds;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.server.level.ServerPlayer;
-import net.lumynity.underthestars.UnderTheStars;
 
 public class EasterEggAdvancements {
-    public static String THESHADEVT_UUID = "b58fcc72-74fa-461c-9f84-697ca2b7e409";
-    public static String DEV_UUID = "19c3c783-9359-4311-98bf-79a6d361362d"; //Millie
+    public static final String THESHADEVT_UUID = "b58fcc72-74fa-461c-9f84-697ca2b7e409";
 
     public static void onAdvancement(ServerPlayer player, Advancement advancement) {
-        if (!(player.getStringUUID().equals(THESHADEVT_UUID) || player.getStringUUID().equals(DEV_UUID))) return;
-
-        if (UnderTheStars.hasAdvancement(player, "cooking/burned_marshmallow_or_on_stick")
-            && !UnderTheStars.hasAdvancement(player, "easter_egg/theshadevt")) //If she burned but doesn't have the Easter Egg adv yet
-            UnderTheStars.wait(2, () -> UnderTheStars.grantAdvancement(player, "easter_egg/theshadevt"));
+        if (!(player.getStringUUID().equals(THESHADEVT_UUID) || Platform.IS_DEV_ENV)) return;
+        if (PlayerUtil.hasAdvancement(player, UTSAdvIds.BURNED_MELLOW)) PlayerUtil.grantAdvancement(player, UTSAdvIds.BURNED_MELLOW);
     }
 }

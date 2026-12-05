@@ -1,4 +1,4 @@
-package net.lumynity.underthestars.content.world;
+package net.lumynitystudios.underthestars.content.world.feature;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;

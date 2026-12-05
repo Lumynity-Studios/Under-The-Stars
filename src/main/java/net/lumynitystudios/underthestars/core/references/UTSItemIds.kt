@@ -15,7 +15,9 @@ object UTSItemIds {
     @JvmField val BURNED_MARSHMALLOW_ON_STICK = create("burned_marshmallow_on_a_stick")
     @JvmField val CHOCOLATE_WRAPPED = create("wrapped_chocolate_bar")
     @JvmField val CHOCOLATE = create("chocolate_bar")
+    @JvmField val CHOCOLATE_PIECE = create("chocolate_piece")
     @JvmField val BISCUIT = create("biscuit")
+    @JvmField val STARGAZING_ICON = create("stargazing_icon")
 
     private fun create(path: String): ResourceKey<Item> = ResourceKey.create(Registries.ITEM, UnderTheStars.asId(path))
 }

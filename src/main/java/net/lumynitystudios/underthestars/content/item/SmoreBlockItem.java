@@ -10,7 +10,7 @@ public class SmoreBlockItem extends BlockItem {
         super(block, new Properties()
             .stacksTo(64)
             .rarity(Rarity.COMMON)
-            .food((new FoodProperties.Builder()).nutrition(8).saturationMod(15.0f)
+            .food((new FoodProperties.Builder()).nutrition(8).saturationMod(10f)
                 .build()
             ));
     }

@@ -1,5 +1,26 @@
 package net.lumynitystudios.underthestars.content.block;
 
+import net.justmili.mcl.v1.lib.util.common.EntityUtil;
+import net.lumynitystudios.underthestars.core.registries.EffectRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
 public class Smore extends Block {
     public static final IntegerProperty SMORES = IntegerProperty.create("smores", 1, 3);
     public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.Plane.HORIZONTAL);
@@ -7,9 +28,8 @@ public class Smore extends Block {
     private static final VoxelShape DOUBLE = Block.box(1, 0, 1, 15, 6, 15);
     private static final VoxelShape TRIPLE = Block.box(1, 0, 1, 15, 8, 15);
 
-    public Smore() {
-        super(Properties.of()
-            .mapColor(MapColor.TERRACOTTA_WHITE)
+    public Smore(BlockBehaviour.Properties properties) {
+        super(properties.mapColor(MapColor.TERRACOTTA_WHITE)
             .strength(0.4F)
             .sound(SoundType.NETHER_WART)
             .noOcclusion()
@@ -26,9 +46,9 @@ public class Smore extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Level level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
-        BlockState state = level.getBlockState(pos);
+        var level = context.getLevel();
+        var pos = context.getClickedPos();
+        var state = level.getBlockState(pos);
 
         if (state.is(this)) {
             int count = state.getValue(SMORES);
@@ -44,7 +64,7 @@ public class Smore extends Block {
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        ItemStack stack = player.getItemInHand(hand);
+        var stack = player.getItemInHand(hand);
 
         if (!player.isShiftKeyDown()
             && stack.getItem() instanceof BlockItem blockItem
@@ -68,9 +88,9 @@ public class Smore extends Block {
         }
 
         if (!level.isClientSide) {
-            player.getFoodData().eat(12, 15.0f);
+            player.getFoodData().eat(8, 10f);
 
-            player.addEffect(new MobEffectInstance(UtsEffects.SUGAR_RUSH.get(), 6000, 0, false, false));
+            EntityUtil.applyEffect(player, EffectRegistry.SUGAR_RUSH, 6000, 0, false, true, true);
 
             int count = state.getValue(SMORES);
             if (count > 1) {

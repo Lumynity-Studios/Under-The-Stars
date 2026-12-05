@@ -3,7 +3,7 @@ package net.lumynitystudios.underthestars;
 import net.fabricmc.api.ModInitializer;
 import net.justmili.mcl.v1.lib.util.ModUtil;
 import net.justmili.mcl.v1.lib.util.common.IdUtil;
-import net.lumynitystudios.underthestars.core.registries.EventRegistry;
+import net.lumynitystudios.underthestars.core.registries.*;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,13 +19,13 @@ public class UnderTheStars implements ModInitializer {
     public void onInitialize() {
         ModUtil.specialInitMessage(LOGGER, NAME, ID, BUILD, ModUtil.VersionType.PUBLIC_RELEASE);
 
-        // Block reg
+        BlockRegistry.init();
         // Item reg
         // Biome reg
         EventRegistry.init();
-        // Sound reg
-        // Effect reg
-        // Tab reg
+        SoundRegistry.init();
+        EffectRegistry.init();
+        TabRegistry.init();
     }
 
     public static ResourceLocation asId(String path) {
