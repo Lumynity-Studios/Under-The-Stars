@@ -39,7 +39,7 @@ public class SleepingBag extends BedBlock {
         EntitySleepEvents.ALLOW_SETTING_SPAWN.register((player, pos) -> !isSleepingBag(player, pos));
         EntitySleepEvents.START_SLEEPING.register((entity, pos) -> {
             if (!(entity instanceof ServerPlayer player)) return;
-            if (!(player.level().getBlockState(pos).getBlock() instanceof SleepingBag)) return;
+            if (!isSleepingBag(player, pos)) return;
             PlayerUtil.grantAdvancement(player, UTSAdvIds.SLEEPING_BAG);
         });
     }

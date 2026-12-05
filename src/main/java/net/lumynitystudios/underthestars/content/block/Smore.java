@@ -90,7 +90,7 @@ public class Smore extends Block {
         if (!level.isClientSide) {
             player.getFoodData().eat(8, 10f);
 
-            EntityUtil.applyEffect(player, EffectRegistry.SUGAR_RUSH, 6000, 0, false, true, true);
+            EntityUtil.applyEffect(player, EffectRegistry.SUGAR_RUSH, 6000, 0);
 
             int count = state.getValue(SMORES);
             if (count > 1) {

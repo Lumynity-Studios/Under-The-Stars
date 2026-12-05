@@ -1,5 +1,6 @@
 # TODO
 - Put all item and block and advancement and everything IDs into the references
+- Do better with the custom blocks and items
 - Do smth for converting old namespace to new namespace
 - Finish biome registry and rework the biome itself
 - Add datagen for all the items, blocks, recipes, advancements, loot tables, tags, etc. and remove anything that can be done through Minecraft 
