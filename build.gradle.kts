@@ -59,7 +59,7 @@ dependencies {
     // Fabric dependencies go here
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
     modImplementation("net.fabricmc:fabric-language-kotlin:${property("deps.kotlin")}") // Mostly only for utils and whatnot
-    modImplementation("net.justmili:corelibs:${property("deps.corelibs")}")
+    modImplementation("net.justmili:corelibs:${property("deps.corelibs")}+mc${mcVersion}-Fabric")
     modImplementation("com.github.glitchfiend:TerraBlender-fabric:${mcVersion}-${property("deps.terrablender")}")
 
     // Other
