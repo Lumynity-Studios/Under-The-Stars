@@ -1,73 +1,72 @@
-package net.lumynitystudios.uts.content.block;
+package net.lumynitystudios.uts.content.block
 
-import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
-import net.justmili.mcl.v1.lib.util.common.PlayerUtil;
-import net.lumynitystudios.uts.core.references.UTSAdvIds;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BedPart;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.*;
+import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents
+import net.justmili.mcl.v1.lib.util.common.ItemUtil
+import net.justmili.mcl.v1.lib.util.common.PlayerUtil
+import net.lumynitystudios.uts.core.references.UTSAdvIds
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.DyeColor
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.*
+import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.block.state.properties.BedPart
+import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.shapes.*
 
-import java.util.Map;
+class SleepingBag(properties: Properties, color: DyeColor) : BedBlock(color, properties.sound(SoundType.WOOL)) {
 
-public class SleepingBag extends BedBlock {
-    private static final VoxelShape BAG = Block.box(0, 0, 0, 16, 2, 16);
-    private static final Map<Direction, VoxelShape> HEAD_SHAPES = Map.of(
-        Direction.NORTH, Shapes.or(BAG, Block.box(2, 2, 1, 14, 3, 7)),
-        Direction.EAST, Shapes.or(BAG, Block.box(9, 2, 2, 15, 3, 14)),
-        Direction.SOUTH, Shapes.or(BAG, Block.box(2, 2, 9, 14, 3, 15)),
-        Direction.WEST, Shapes.or(BAG, Block.box(1, 2, 2, 7, 3, 14))
-    );
-
-    public SleepingBag(BlockBehaviour.Properties properties, DyeColor color) {
-        super(color, properties.sound(SoundType.WOOL));
-    }
-
-    public static void initEvents() {
-        EntitySleepEvents.ALLOW_SETTING_SPAWN.register((player, pos) -> !isSleepingBag(player, pos));
-        EntitySleepEvents.START_SLEEPING.register((entity, pos) -> {
-            if (!(entity instanceof ServerPlayer player)) return;
-            if (!isSleepingBag(player, pos)) return;
-            PlayerUtil.grantAdvancement(player, UTSAdvIds.SLEEPING_BAG);
-        });
-    }
-
-    private static boolean isSleepingBag(Player player, BlockPos pos) {
-        return player.level().getBlockState(pos).getBlock() instanceof SleepingBag;
-    }
-
-    @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (state.getValue(PART) != BedPart.HEAD) return BAG;
-        return HEAD_SHAPES.get(state.getValue(FACING));
-    }
-
-    @Override
-    public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
-    }
-
-    @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!player.isShiftKeyDown()) return super.use(state, level, pos, player, hand, hit);
-
-        if (player instanceof ServerPlayer serverPlayer) {
-            level.removeBlock(pos.relative(getConnectedDirection(state)), false);
-            level.removeBlock(pos, false);
-            PlayerUtil.give(serverPlayer, new ItemStack(this));
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape {
+        if (state.getValue(PART) != BedPart.HEAD) return BAG
+        return when (state.getValue(FACING)) {
+            Direction.NORTH -> HEAD_NORTH
+            Direction.EAST -> HEAD_EAST
+            Direction.SOUTH -> HEAD_SOUTH
+            else -> HEAD_WEST
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    override fun getRenderShape(state: BlockState): RenderShape = RenderShape.MODEL
+
+    override fun newBlockEntity(blockPos: BlockPos, blockState: BlockState): BlockEntity? = null
+
+    override fun use(state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): InteractionResult {
+        if (!player.isShiftKeyDown) return super.use(state, level, pos, player, hand, hit)
+
+        if (player is ServerPlayer) {
+            level.removeBlock(pos.relative(getConnectedDirection(state)), false)
+            level.removeBlock(pos, false)
+            ItemUtil.give(player, ItemStack(this))
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide)
+    }
+
+    companion object {
+        private val BAG: VoxelShape = box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0)
+        private val HEAD_NORTH: VoxelShape = Shapes.or(BAG, box(2.0, 2.0, 1.0, 14.0, 3.0, 7.0))
+        private val HEAD_EAST: VoxelShape = Shapes.or(BAG, box(9.0, 2.0, 2.0, 15.0, 3.0, 14.0))
+        private val HEAD_SOUTH: VoxelShape = Shapes.or(BAG, box(2.0, 2.0, 9.0, 14.0, 3.0, 15.0))
+        private val HEAD_WEST: VoxelShape = Shapes.or(BAG, box(1.0, 2.0, 2.0, 7.0, 3.0, 14.0))
+
+        fun initEvents() {
+            EntitySleepEvents.ALLOW_SETTING_SPAWN.register { player: Player, pos: BlockPos -> !isSleepingBag(player, pos) }
+            EntitySleepEvents.START_SLEEPING.register { entity: LivingEntity, pos: BlockPos ->
+                if (entity !is ServerPlayer) return@register
+                if (!(isSleepingBag(entity, pos) && entity.level().canSeeSky(entity.blockPosition()))) return@register
+                PlayerUtil.grantAdvancement(entity, UTSAdvIds.SLEEPING_BAG)
+            }
+        }
+
+        private fun isSleepingBag(player: Player, pos: BlockPos): Boolean {
+            return player.level().getBlockState(pos).block is SleepingBag
+        }
     }
 }

@@ -5,7 +5,7 @@ plugins {
     id("dev.kikugie.loom-back-compat")
     id("dslprops-props")
     alias(libs.plugins.publish)
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 // DO NOT set group = ...!
@@ -39,12 +39,12 @@ repositories {
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
     strictMaven("https://maven.terraformersmc.com/", "TerraformersMC", "com.terraformersmc") // Mod Menu
     strictMaven("https://maven.bawnorton.com/releases", "Bawnorton", "com.github.bawnorton") // MixinSquared
+    strictMaven("https://maven.lumynitystudios.net/", "Lumynity Studios", "net.justmili") // Core Libraries
 
     mavenCentral()
     maven("https://repo.spongepowered.org/repository/maven-public/")
     maven("https://maven.bawnorton.com/releases")
     maven("https://maven.enjarai.dev/mirrors")
-    maven("https://maven.lumynitystudios.net/") // Lumynity Studios' mods
     maven("https://maven.minecraftforge.net/") // TerraBlender.
 }
 
@@ -59,7 +59,7 @@ dependencies {
     // Fabric dependencies go here
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
     modImplementation("net.fabricmc:fabric-language-kotlin:${property("deps.kotlin")}") // Mostly only for utils and whatnot
-    modImplementation("net.justmili:corelibs:${property("deps.corelibs")}+mc${mcVersion}-Fabric")
+    include(modImplementation("net.justmili:corelibs:${property("deps.corelibs")}+mc${mcVersion}-Fabric")!!) // Temporary inclusion, don't include after MCL releases publicly
     modImplementation("com.github.glitchfiend:TerraBlender-fabric:${mcVersion}-${property("deps.terrablender")}")
 
     // Other
@@ -178,8 +178,8 @@ publishMods {
         projectId = "1331266"
 
         minecraftVersions.addAll(compatibleVersions)
-        clientRequired = true
-        serverRequired = true
+        client = true
+        server = true
         // STABLE, BETA, ALPHA
         type = STABLE
 

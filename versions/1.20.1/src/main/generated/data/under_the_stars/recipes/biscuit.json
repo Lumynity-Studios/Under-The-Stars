@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "W": {
+      "item": "minecraft:wheat"
+    }
+  },
+  "pattern": [
+    "WSW"
+  ],
+  "result": {
+    "count": 8,
+    "item": "under_the_stars:biscuit"
+  },
+  "show_notification": true
+}

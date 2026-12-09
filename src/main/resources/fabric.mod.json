@@ -19,18 +19,19 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "net.lumynitystudios.underthestars.UnderTheStars"
+      "net.lumynitystudios.uts.UnderTheStars"
     ],
     "client": [
-      "net.lumynitystudios.underthestars.client.FabricClient"
+      "net.lumynitystudios.uts.client.FabricClient"
     ],
     "fabric-datagen": [
-      "net.lumynitystudios.underthestars.core.datagen.DataGenerator"
+      "net.lumynitystudios.uts.core.datagen.DataGenerator"
     ],
     "terrablender": [
-      "net.lumynitystudios.underthestars.core.entrypoints.TerrablenderPoint"
+      "net.lumynitystudios.uts.core.entrypoints.TerrablenderPoint"
     ],
     "modmenu": [
+      "net.lumynitystudios.uts.core.entrypoints.ModMenuPoint"
     ]
   },
   "mixins": [

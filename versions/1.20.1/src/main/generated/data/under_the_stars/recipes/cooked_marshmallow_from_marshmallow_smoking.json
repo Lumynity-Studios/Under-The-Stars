@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "under_the_stars:marshmallow"
+  },
+  "result": "under_the_stars:cooked_marshmallow"
+}

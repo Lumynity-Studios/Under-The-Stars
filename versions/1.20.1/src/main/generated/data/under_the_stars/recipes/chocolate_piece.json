@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "under_the_stars:chocolate_bar"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "item": "under_the_stars:chocolate_piece"
+  }
+}

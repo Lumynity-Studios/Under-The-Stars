@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "under_the_stars:biscuit"
+    },
+    {
+      "item": "under_the_stars:chocolate_piece"
+    },
+    {
+      "item": "under_the_stars:chocolate_piece"
+    },
+    {
+      "item": "under_the_stars:cooked_marshmallow"
+    },
+    {
+      "item": "under_the_stars:biscuit"
+    }
+  ],
+  "result": {
+    "item": "under_the_stars:smore"
+  }
+}

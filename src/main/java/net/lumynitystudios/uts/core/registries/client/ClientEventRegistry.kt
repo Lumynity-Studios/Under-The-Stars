@@ -1,13 +1,11 @@
 package net.lumynitystudios.uts.core.registries.client
 
-import com.mojang.blaze3d.vertex.PoseStack
 import net.fabricmc.api.EnvType
 import net.fabricmc.api.Environment
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin
 import net.justmili.mcl.v1.api.event.client.ItemRenderEvents
+import net.lumynitystudios.uts.content.mechanics.logic.client.ItemModelSwapper
 import net.lumynitystudios.uts.core.references.client.UTSModelIds
-import net.minecraft.client.resources.model.BakedModel
-import net.minecraft.world.item.*
 
 @Environment(EnvType.CLIENT)
 object ClientEventRegistry {
@@ -21,13 +19,7 @@ object ClientEventRegistry {
             context.addModels(UTSModelIds.HAND_MALLOW_ON_STICK)
             context.addModels(UTSModelIds.HAND_COOKED_MALLOW_ON_STICK)
             context.addModels(UTSModelIds.HAND_BURNED_MALLOW_ON_STICK)
-            context.addModels(UTSModelIds.HAND_SMORE)
         }
-
-        ItemRenderEvents.MODIFY_MODEL.register{ stack: ItemStack, original: BakedModel, _: PoseStack, context: ItemDisplayContext ->
-            if (!(context == ItemDisplayContext.GUI || context == ItemDisplayContext.GROUND || context == ItemDisplayContext.FIXED)) original
-            //if (stack == ItemRegistry.MARSHMALLOW_ON_STICK) UTSModelIds.HAND_MALLOW_ON_STICK
-            original
-        }
+        ItemRenderEvents.MODIFY_MODEL.register { stack, original, _, context -> ItemModelSwapper.checkAndSwap(stack, original, context) }
     }
 }

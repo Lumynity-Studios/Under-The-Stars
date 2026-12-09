@@ -1,0 +1,32 @@
+{
+  "name": "under_the_stars:campsite_lit",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "under_the_stars:campsite",
+        "projection": "rigid",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:block_ignore",
+              "blocks": [
+                {
+                  "Name": "minecraft:structure_block"
+                },
+                {
+                  "Name": "minecraft:jigsaw"
+                },
+                {
+                  "Name": "minecraft:structure_void"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

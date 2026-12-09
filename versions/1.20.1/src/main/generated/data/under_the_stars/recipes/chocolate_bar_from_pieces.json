@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "under_the_stars:chocolate_piece"
+    },
+    {
+      "item": "under_the_stars:chocolate_piece"
+    },
+    {
+      "item": "under_the_stars:chocolate_piece"
+    },
+    {
+      "item": "under_the_stars:chocolate_piece"
+    },
+    {
+      "item": "under_the_stars:chocolate_piece"
+    },
+    {
+      "item": "under_the_stars:chocolate_piece"
+    },
+    {
+      "item": "under_the_stars:chocolate_piece"
+    },
+    {
+      "item": "under_the_stars:chocolate_piece"
+    }
+  ],
+  "result": {
+    "item": "under_the_stars:chocolate_bar"
+  }
+}

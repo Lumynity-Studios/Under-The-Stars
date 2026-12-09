@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "under_the_stars:item/sleeping_bag/brown_sleeping_bag"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "under_the_stars:abandoned_campsite",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "under_the_stars:abandoned_campsite",
+        "projection": "rigid",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:block_ignore",
+              "blocks": [
+                { "Name": "minecraft:structure_block" },
+                { "Name": "minecraft:jigsaw" },
+                { "Name": "minecraft:structure_void" },
+                { "Name": "minecraft:air" }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "under_the_stars:abandoned_campsite_var2",
+        "projection": "rigid",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:block_ignore",
+              "blocks": [
+                { "Name": "minecraft:structure_block" },
+                { "Name": "minecraft:jigsaw" },
+                { "Name": "minecraft:structure_void" },
+                { "Name": "minecraft:air" }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

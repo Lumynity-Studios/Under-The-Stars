@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "under_the_stars:campsite_lit",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 96,
+    "separation": 48,
+    "salt": 1959201820
+  }
+}

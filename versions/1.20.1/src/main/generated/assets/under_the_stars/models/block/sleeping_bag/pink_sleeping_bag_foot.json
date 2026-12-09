@@ -1,0 +1,7 @@
+{
+  "parent": "under_the_stars:block/sleeping_bag/foot",
+  "textures": {
+    "0": "under_the_stars:block/sleeping_bag/pink",
+    "particle": "minecraft:block/pink_wool"
+  }
+}

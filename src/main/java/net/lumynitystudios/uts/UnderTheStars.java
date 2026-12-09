@@ -8,6 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Optional;
+
 public class UnderTheStars implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(UnderTheStars.class);
     public static final String ID_OLD = "underthestars";
@@ -30,5 +32,13 @@ public class UnderTheStars implements ModInitializer {
 
     public static ResourceLocation asId(String path) {
         return IdUtil.parse(ID, path);
+    }
+
+    public static Optional<ResourceLocation> asOptId(String path) {
+        return Optional.of(IdUtil.parse(ID, path));
+    }
+
+    public static String asStrId(String path) {
+        return IdUtil.parse(ID, path).toString();
     }
 }

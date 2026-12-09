@@ -1,6 +1,6 @@
 package net.lumynitystudios.uts.content.item
 
-import net.justmili.mcl.v1.lib.util.common.EntityUtil.useHeld
+import net.justmili.mcl.v1.lib.util.common.ItemUtil
 import net.justmili.mcl.v1.lib.util.common.PlayerUtil.grantAdvancement
 import net.lumynitystudios.uts.core.references.UTSAdvIds
 import net.minecraft.server.level.ServerPlayer
@@ -21,7 +21,7 @@ class Biscuit(properties: Properties) : Item(properties) {
         if (target.isTame && target.health >= target.maxHealth) return InteractionResult.PASS
         if (level.isClientSide || player !is ServerPlayer) return InteractionResult.sidedSuccess(level.isClientSide)
 
-        useHeld(player, hand)
+        ItemUtil.useHeld(player, hand)
         if (target.isTame) {
             target.heal(2f)
         } else if (level.random.nextInt(3) == 0) {

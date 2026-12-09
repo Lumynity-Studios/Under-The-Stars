@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=east,smores=1": {
+      "model": "under_the_stars:block/smore",
+      "y": 90
+    },
+    "facing=east,smores=2": {
+      "model": "under_the_stars:block/smore_double",
+      "y": 90
+    },
+    "facing=east,smores=3": {
+      "model": "under_the_stars:block/smore_triple",
+      "y": 90
+    },
+    "facing=north,smores=1": {
+      "model": "under_the_stars:block/smore",
+      "y": 0
+    },
+    "facing=north,smores=2": {
+      "model": "under_the_stars:block/smore_double",
+      "y": 0
+    },
+    "facing=north,smores=3": {
+      "model": "under_the_stars:block/smore_triple",
+      "y": 0
+    },
+    "facing=south,smores=1": {
+      "model": "under_the_stars:block/smore",
+      "y": 180
+    },
+    "facing=south,smores=2": {
+      "model": "under_the_stars:block/smore_double",
+      "y": 180
+    },
+    "facing=south,smores=3": {
+      "model": "under_the_stars:block/smore_triple",
+      "y": 180
+    },
+    "facing=west,smores=1": {
+      "model": "under_the_stars:block/smore",
+      "y": 270
+    },
+    "facing=west,smores=2": {
+      "model": "under_the_stars:block/smore_double",
+      "y": 270
+    },
+    "facing=west,smores=3": {
+      "model": "under_the_stars:block/smore_triple",
+      "y": 270
+    }
+  }
+}

@@ -4,9 +4,7 @@ import com.mojang.datafixers.util.Pair;
 import net.lumynitystudios.uts.core.references.UTSBiomeIds;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Climate;
-import terrablender.api.ParameterUtils.*;
+import net.minecraft.world.level.biome.*;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
 
@@ -20,15 +18,6 @@ public class OldGrowthOakForest extends Region {
 
     @Override
     public void addBiomes(Registry<Biome> registry, Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
-
-        // TODO: Rework. Should spawn about the same as an oak forest but rarer and slightly bigger
-        new ParameterPointListBuilder()
-            .temperature(Temperature.WARM)
-            .humidity(Humidity.span(Humidity.DRY, Humidity.NEUTRAL))
-            .continentalness(Continentalness.span(Continentalness.MID_INLAND, Continentalness.FAR_INLAND))
-            .erosion(Erosion.EROSION_2)
-            .depth(Depth.SURFACE)
-            .weirdness(Weirdness.span(Weirdness.MID_SLICE_NORMAL_ASCENDING, Weirdness.MID_SLICE_NORMAL_DESCENDING))
-            .build().forEach(point -> this.addBiome(mapper, point, UTSBiomeIds.OLD_GROWTH_OAK));
+        this.addModifiedVanillaOverworldBiomes(mapper, builder -> builder.replaceBiome(Biomes.FOREST, UTSBiomeIds.OLD_GROWTH_OAK));
     }
 }
