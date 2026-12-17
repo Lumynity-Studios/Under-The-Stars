@@ -13,7 +13,7 @@ import java.util.function.Consumer;
 public class OldGrowthOakForest extends Region {
 
     public OldGrowthOakForest() {
-        super(UTSBiomeIds.OLD_GROWTH_OAK.location(), RegionType.OVERWORLD, 0);
+        super(UTSBiomeIds.OLD_GROWTH_OAK.location(), RegionType.OVERWORLD, 2);
     }
 
     @Override

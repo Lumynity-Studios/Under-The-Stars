@@ -1,17 +1,16 @@
 package net.lumynitystudios.uts.content.mechanics.gameplay
 
+import net.justmili.mcl.v1.lib.util.common.Text
 import net.lumynitystudios.uts.core.references.client.UTSLangKeyIds
 import net.lumynitystudios.uts.core.registries.EffectRegistry
-import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.player.Player
 
 object SugarRushInsomnia {
 
     fun check(player: Player): Player.BedSleepingProblem? {
-        if (player.hasEffect(EffectRegistry.SUGAR_RUSH)) {
-            if (player.level().isClientSide) player.displayClientMessage(Component.literal(UTSLangKeyIds.BED_SUGAR_RUSH), true)
-            Player.BedSleepingProblem.OTHER_PROBLEM
-        }
-        return null
+        if (!player.hasEffect(EffectRegistry.SUGAR_RUSH)) return null
+        if (player is ServerPlayer) player.displayClientMessage(Text.translate(UTSLangKeyIds.BED_SUGAR_RUSH), true)
+        return Player.BedSleepingProblem.OTHER_PROBLEM
     }
 }

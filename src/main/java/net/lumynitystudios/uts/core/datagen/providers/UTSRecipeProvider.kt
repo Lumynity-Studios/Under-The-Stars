@@ -48,10 +48,10 @@ class UTSRecipeProvider(output: FabricDataOutput) : FabricRecipeProvider(output)
 
         gen.shapeless(RecipeCategory.FOOD, ItemRegistry.SMORE, "smore", ItemRegistry.BISCUIT, ItemRegistry.CHOCOLATE_PIECE, ItemRegistry.CHOCOLATE_PIECE, ItemRegistry.COOKED_MALLOW, ItemRegistry.BISCUIT)
 
-        gen.smelt(ItemRegistry.MALLOW, ItemRegistry.COOKED_MALLOW, 0.1f)
+        gen.smelt(RecipeCategory.FOOD, ItemRegistry.MALLOW, ItemRegistry.COOKED_MALLOW, 0.1f)
         gen.smoke(ItemRegistry.MALLOW, ItemRegistry.COOKED_MALLOW, 0.1f)
         gen.campfire(ItemRegistry.MALLOW, ItemRegistry.COOKED_MALLOW, 0.1f, 250)
-        gen.smelt(ItemRegistry.COOKED_MALLOW, ItemRegistry.BURNED_MALLOW, 0.04f)
+        gen.smelt(RecipeCategory.FOOD, ItemRegistry.COOKED_MALLOW, ItemRegistry.BURNED_MALLOW, 0.04f)
         gen.smoke(ItemRegistry.COOKED_MALLOW, ItemRegistry.BURNED_MALLOW, 0.04f)
         gen.campfire(ItemRegistry.COOKED_MALLOW, ItemRegistry.BURNED_MALLOW, 0.04f, 250)
     }

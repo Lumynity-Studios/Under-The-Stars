@@ -12,7 +12,6 @@ import java.util.Optional;
 
 public class UnderTheStars implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(UnderTheStars.class);
-    public static final String ID_OLD = "underthestars";
     public static final String ID = "under_the_stars";
     public static final String NAME = "Under The Stars";
     public static final String BUILD = "1.3.0";
@@ -23,7 +22,6 @@ public class UnderTheStars implements ModInitializer {
 
         BlockRegistry.init();
         ItemRegistry.init();
-        BiomeRegistry.init();
         EventRegistry.init();
         SoundRegistry.init();
         EffectRegistry.init();
