@@ -1,0 +1,36 @@
+{
+  "parent": "under_the_stars:husbandry/get_kelp",
+  "criteria": {
+    "eat_gelatin": {
+      "conditions": {
+        "item": {
+          "items": [
+            "under_the_stars:gelatin"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.under_the_stars.husbandry.eat_gelatin.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "under_the_stars:gelatin"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.under_the_stars.husbandry.eat_gelatin.title"
+    }
+  },
+  "requirements": [
+    [
+      "eat_gelatin"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

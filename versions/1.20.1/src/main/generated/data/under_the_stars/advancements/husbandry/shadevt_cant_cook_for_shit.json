@@ -1,0 +1,29 @@
+{
+  "parent": "under_the_stars:husbandry/burned_marshmallow",
+  "criteria": {
+    "shadevt_cant_cook": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.under_the_stars.husbandry.shadevt_cant_cook_for_shit.desc"
+    },
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+      "item": "minecraft:charcoal"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.under_the_stars.husbandry.shadevt_cant_cook_for_shit.title"
+    }
+  },
+  "requirements": [
+    [
+      "shadevt_cant_cook"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "under_the_stars:adventure/sleep_in_sleeping_bag",
+  "criteria": {
+    "look_at_stars": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.under_the_stars.adventure.look_at_stars.desc"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "under_the_stars:stargazing_icon"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.under_the_stars.adventure.look_at_stars.title"
+    }
+  },
+  "requirements": [
+    [
+      "look_at_stars"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

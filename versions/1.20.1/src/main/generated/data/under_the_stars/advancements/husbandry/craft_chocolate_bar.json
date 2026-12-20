@@ -1,0 +1,43 @@
+{
+  "parent": "under_the_stars:husbandry/get_cocoa_beans",
+  "criteria": {
+    "has_chocolate_bar": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "under_the_stars:chocolate_bar"
+            ]
+          },
+          {
+            "items": [
+              "under_the_stars:chocolate_piece"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.under_the_stars.husbandry.craft_chocolate_bar.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "under_the_stars:chocolate_bar"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.under_the_stars.husbandry.craft_chocolate_bar.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_chocolate_bar"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

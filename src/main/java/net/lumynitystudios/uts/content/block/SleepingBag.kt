@@ -1,8 +1,8 @@
 package net.lumynitystudios.uts.content.block
 
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents
-import net.justmili.mcl.v1.lib.util.common.ItemUtil.give
-import net.justmili.mcl.v1.lib.util.common.PlayerUtil
+import net.justmili.mcl.v1.common.world.util.ItemUtil.give
+import net.justmili.mcl.v1.common.world.util.PlayerUtil
 import net.lumynitystudios.uts.core.references.UTSAdvIds
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction

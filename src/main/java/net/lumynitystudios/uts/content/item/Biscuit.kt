@@ -1,7 +1,7 @@
 package net.lumynitystudios.uts.content.item
 
-import net.justmili.mcl.v1.lib.util.common.ItemUtil
-import net.justmili.mcl.v1.lib.util.common.PlayerUtil.grantAdvancement
+import net.justmili.mcl.v1.common.world.util.ItemUtil
+import net.justmili.mcl.v1.common.world.util.PlayerUtil
 import net.lumynitystudios.uts.core.references.UTSAdvIds
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
@@ -28,7 +28,7 @@ class Biscuit(properties: Properties) : Item(properties) {
             target.tame(player)
             target.isOrderedToSit = false
             level.broadcastEntityEvent(target, 7.toByte())
-            grantAdvancement(player, UTSAdvIds.BISCUIT_TAME)
+            PlayerUtil.grantAdvancement(player, UTSAdvIds.BISCUIT_TAME)
         } else {
             level.broadcastEntityEvent(target, 6.toByte())
         }

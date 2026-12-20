@@ -1,6 +1,6 @@
 package net.lumynitystudios.uts.content.mechanics.advancement
 
-import net.justmili.mcl.v1.lib.util.common.PlayerUtil.grantAdvancement
+import net.justmili.mcl.v1.common.world.util.PlayerUtil
 import net.lumynitystudios.uts.core.references.UTSAdvIds
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.Level
@@ -16,6 +16,6 @@ object StargazingAdv {
         val pitch: Float = player.xRot
         if (pitch > -30f || pitch < -90f) return
         TIMER -= 1
-        if (TIMER == 0) grantAdvancement(player, UTSAdvIds.STARGAZING)
+        if (TIMER == 0) PlayerUtil.grantAdvancement(player, UTSAdvIds.STARGAZING)
     }
 }

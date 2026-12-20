@@ -1,6 +1,6 @@
 package net.lumynitystudios.uts.core.datagen.extra
 
-import net.justmili.mcl.v1.lib.util.common.IdUtil
+import net.justmili.mcl.v1.common.resources.util.IdUtil
 import net.lumynitystudios.uts.UnderTheStars
 import net.lumynitystudios.uts.content.block.SmoreBlock
 import net.minecraft.core.Direction

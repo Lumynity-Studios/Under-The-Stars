@@ -1,0 +1,43 @@
+{
+  "parent": "under_the_stars:husbandry/craft_marshmallow",
+  "criteria": {
+    "has_cooked_marshmallow": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "under_the_stars:cooked_marshmallow"
+            ]
+          },
+          {
+            "items": [
+              "under_the_stars:cooked_marshmallow_on_a_stick"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.under_the_stars.husbandry.cook_marshmallow_on_a_stick.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "under_the_stars:cooked_marshmallow_on_a_stick"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.under_the_stars.husbandry.cook_marshmallow_on_a_stick.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_cooked_marshmallow"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -2,7 +2,7 @@ package net.lumynitystudios.uts.core.references.client
 
 import net.fabricmc.api.EnvType
 import net.fabricmc.api.Environment
-import net.justmili.mcl.v1.lib.util.client.Models
+import net.justmili.mcl.v1.client.resources.util.Models
 import net.lumynitystudios.uts.UnderTheStars
 import net.lumynitystudios.uts.core.references.UTSItemIds
 import net.minecraft.client.resources.model.ModelResourceLocation

@@ -1,6 +1,6 @@
 package net.lumynitystudios.uts.content.item
 
-import net.justmili.mcl.v1.lib.util.common.EntityUtil.applyEffect
+import net.justmili.mcl.v1.common.world.util.EntityUtil
 import net.lumynitystudios.uts.core.registries.BlockRegistry
 import net.lumynitystudios.uts.core.registries.EffectRegistry
 import net.minecraft.advancements.CriteriaTriggers
@@ -21,7 +21,7 @@ class SmoreBlockItem(properties: Properties) : BlockItem(BlockRegistry.SMORE, pr
         }
 
         if (level.isClientSide) return original
-        if (!entity.hasEffect(EffectRegistry.SUGAR_RUSH)) applyEffect(entity, EffectRegistry.SUGAR_RUSH, 6000, 0)
+        if (!entity.hasEffect(EffectRegistry.SUGAR_RUSH)) EntityUtil.applyEffect(entity, EffectRegistry.SUGAR_RUSH, 6000, 0)
 
         return original
     }

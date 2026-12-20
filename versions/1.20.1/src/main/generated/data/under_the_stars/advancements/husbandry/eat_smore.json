@@ -1,0 +1,36 @@
+{
+  "parent": "under_the_stars:husbandry/cook_marshmallow_on_a_stick",
+  "criteria": {
+    "eat_smore": {
+      "conditions": {
+        "item": {
+          "items": [
+            "under_the_stars:smore"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.under_the_stars.husbandry.eat_smore.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "under_the_stars:smore"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.under_the_stars.husbandry.eat_smore.title"
+    }
+  },
+  "requirements": [
+    [
+      "eat_smore"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

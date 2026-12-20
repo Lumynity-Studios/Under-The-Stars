@@ -1,6 +1,6 @@
 package net.lumynitystudios.uts.content.mechanics.gameplay
 
-import net.justmili.mcl.v1.lib.util.common.EntityUtil
+import net.justmili.mcl.v1.common.world.util.EntityUtil
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.effect.MobEffects

@@ -1,7 +1,7 @@
 package net.lumynitystudios.uts.content.mechanics.advancement
 
-import net.justmili.mcl.v1.lib.util.Platform
-import net.justmili.mcl.v1.lib.util.common.PlayerUtil
+import net.justmili.mcl.v1.common.util.Platform
+import net.justmili.mcl.v1.common.world.util.PlayerUtil
 import net.lumynitystudios.uts.core.references.UTSAdvIds
 import net.minecraft.server.level.ServerPlayer
 
@@ -10,6 +10,6 @@ object HiddenAdvs {
 
     fun shadeVtCooking(player: ServerPlayer) {
         if (!(player.getStringUUID() == THESHADEVT_UUID || Platform.IS_DEV_ENV)) return
-        if (PlayerUtil.hasAdvancement(player, UTSAdvIds.BURNED_MALLOW)) PlayerUtil.grantAdvancement(player, UTSAdvIds.BURNED_MALLOW)
+        if (PlayerUtil.hasAdvancement(player, UTSAdvIds.BURNED_MALLOW)) PlayerUtil.grantAdvancement(player, UTSAdvIds.SHADE_CANT_COOK)
     }
 }

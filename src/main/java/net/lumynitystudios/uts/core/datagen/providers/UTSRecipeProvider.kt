@@ -2,8 +2,8 @@ package net.lumynitystudios.uts.core.datagen.providers
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider
-import net.justmili.mcl.v1.lib.util.common.IdUtil
-import net.justmili.mcl.v1.lib.util.common.datagen.RecipeDatagen
+import net.justmili.mcl.v1.common.datagen.util.RecipeDatagen
+import net.justmili.mcl.v1.common.resources.util.IdUtil
 import net.lumynitystudios.uts.UnderTheStars
 import net.lumynitystudios.uts.core.registries.BlockRegistry
 import net.lumynitystudios.uts.core.registries.ItemRegistry
@@ -48,11 +48,11 @@ class UTSRecipeProvider(output: FabricDataOutput) : FabricRecipeProvider(output)
 
         gen.shapeless(RecipeCategory.FOOD, ItemRegistry.SMORE, "smore", ItemRegistry.BISCUIT, ItemRegistry.CHOCOLATE_PIECE, ItemRegistry.CHOCOLATE_PIECE, ItemRegistry.COOKED_MALLOW, ItemRegistry.BISCUIT)
 
-        gen.smelt(RecipeCategory.FOOD, ItemRegistry.MALLOW, ItemRegistry.COOKED_MALLOW, 0.1f)
-        gen.smoke(ItemRegistry.MALLOW, ItemRegistry.COOKED_MALLOW, 0.1f)
-        gen.campfire(ItemRegistry.MALLOW, ItemRegistry.COOKED_MALLOW, 0.1f, 250)
-        gen.smelt(RecipeCategory.FOOD, ItemRegistry.COOKED_MALLOW, ItemRegistry.BURNED_MALLOW, 0.04f)
-        gen.smoke(ItemRegistry.COOKED_MALLOW, ItemRegistry.BURNED_MALLOW, 0.04f)
-        gen.campfire(ItemRegistry.COOKED_MALLOW, ItemRegistry.BURNED_MALLOW, 0.04f, 250)
+        gen.smelt(RecipeCategory.FOOD, ItemRegistry.MALLOW, ItemRegistry.COOKED_MALLOW, exp = 0.1f)
+        gen.smoke(ItemRegistry.MALLOW, ItemRegistry.COOKED_MALLOW, exp = 0.1f)
+        gen.campfire(ItemRegistry.MALLOW, ItemRegistry.COOKED_MALLOW, null, 0.1f, 250)
+        gen.smelt(RecipeCategory.FOOD, ItemRegistry.COOKED_MALLOW, ItemRegistry.BURNED_MALLOW, exp = 0.04f)
+        gen.smoke(ItemRegistry.COOKED_MALLOW, ItemRegistry.BURNED_MALLOW, exp = 0.04f)
+        gen.campfire(ItemRegistry.COOKED_MALLOW, ItemRegistry.BURNED_MALLOW, null, 0.04f, 250)
     }
 }

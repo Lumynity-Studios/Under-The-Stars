@@ -1,7 +1,7 @@
 package net.lumynitystudios.uts.core.datagen.providers
 
-import net.justmili.mcl.v1.lib.util.client.datagen.ItemAssetDatagen
-import net.justmili.mcl.v1.lib.util.client.datagen.impl.ImprovedModelProvider
+import net.justmili.mcl.v1.client.datagen.provider.ImprovedModelProvider
+import net.justmili.mcl.v1.client.datagen.util.ItemAssetDatagen
 import net.lumynitystudios.uts.UnderTheStars
 import net.lumynitystudios.uts.core.datagen.extra.UTSDatagenExtra
 import net.lumynitystudios.uts.core.registries.BlockRegistry

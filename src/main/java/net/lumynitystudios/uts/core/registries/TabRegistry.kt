@@ -1,6 +1,6 @@
 package net.lumynitystudios.uts.core.registries
 
-import net.justmili.mcl.v1.lib.util.common.RegistryUtil
+import net.justmili.mcl.v1.common.resources.util.RegistryUtil
 import net.lumynitystudios.uts.UnderTheStars
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.CreativeModeTab

@@ -1,7 +1,7 @@
 package net.lumynitystudios.uts.content.item
 
-import net.justmili.mcl.v1.lib.util.common.EntityUtil
-import net.justmili.mcl.v1.lib.util.common.ItemUtil
+import net.justmili.mcl.v1.common.world.util.EntityUtil
+import net.justmili.mcl.v1.common.world.util.ItemUtil
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.effect.MobEffects
@@ -18,8 +18,8 @@ class Chocolate(properties: Properties, private val useDuration: Int) : Item(pro
         val isClientSide = player.level().isClientSide
 
         if (!isClientSide) {
-            EntityUtil.applyEffect(target, MobEffects.POISON, 150, 0)
             ItemUtil.useHeld(player, hand)
+            EntityUtil.applyEffect(target, MobEffects.POISON, 150, 0)
         }
 
         return InteractionResult.sidedSuccess(isClientSide)

@@ -1,14 +1,12 @@
 package net.lumynitystudios.uts.core.datagen.providers
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput
-import net.justmili.mcl.v1.api.datagen.provider.FabricFeatureProvider
-import net.justmili.mcl.v1.api.datagen.provider.FabricStructureProvider
+import net.justmili.mcl.v1.common.datagen.provider.FabricFeatureProvider
+import net.justmili.mcl.v1.common.datagen.provider.FeatureBootstrap
 import net.lumynitystudios.uts.core.references.UTSFeatureIds
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstapContext
-import net.minecraft.data.worldgen.features.FeatureUtils
 import net.minecraft.data.worldgen.placement.PlacementUtils
 import net.minecraft.util.valueproviders.ConstantInt
 import net.minecraft.util.valueproviders.UniformInt
@@ -21,21 +19,16 @@ import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSi
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FancyFoliagePlacer
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider
 import net.minecraft.world.level.levelgen.feature.trunkplacers.FancyTrunkPlacer
-import net.minecraft.world.level.levelgen.placement.BiomeFilter
-import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter
-import net.minecraft.world.level.levelgen.placement.CountPlacement
-import net.minecraft.world.level.levelgen.placement.InSquarePlacement
-import net.minecraft.world.level.levelgen.placement.PlacedFeature
+import net.minecraft.world.level.levelgen.placement.*
 import java.util.OptionalInt
 import java.util.concurrent.CompletableFuture
 
 class UTSFeatureProvider(output: FabricDataOutput, registries: CompletableFuture<HolderLookup.Provider>) : FabricFeatureProvider(output, registries) {
 
-    companion object {
+    class UTSFeatureBootstrap : FeatureBootstrap {
 
-        @JvmStatic
-        fun buildConfiguredFeatures(context: BootstapContext<ConfiguredFeature<*, *>>) {
-            FeatureUtils.register(context, UTSFeatureIds.OLD_GROWTH_OAK_CONFIG, Feature.TREE,
+        override fun buildConfigured(context: BootstapContext<ConfiguredFeature<*, *>>) {
+            configuredFeature(context, UTSFeatureIds.OLD_GROWTH_OAK_CONFIG, Feature.TREE,
                 TreeConfiguration.TreeConfigurationBuilder(
                     BlockStateProvider.simple(Blocks.OAK_LOG),
                     FancyTrunkPlacer(5, 14, 0),
@@ -46,11 +39,9 @@ class UTSFeatureProvider(output: FabricDataOutput, registries: CompletableFuture
             )
         }
 
-        @JvmStatic
-        fun buildPlacedFeatures(context: BootstapContext<PlacedFeature>) {
-            val features = context.lookup(Registries.CONFIGURED_FEATURE)
+        override fun buildPlaced(context: BootstapContext<PlacedFeature>) {
             val below = BlockPos(0, -1, 0)
-            PlacementUtils.register(context, UTSFeatureIds.OLD_GROWTH_OAK_PLACED, features.getOrThrow(UTSFeatureIds.OLD_GROWTH_OAK_CONFIG),
+            placedFeature(context, UTSFeatureIds.OLD_GROWTH_OAK_PLACED, UTSFeatureIds.OLD_GROWTH_OAK_CONFIG,
                 CountPlacement.of(UniformInt.of(5, 12)),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,

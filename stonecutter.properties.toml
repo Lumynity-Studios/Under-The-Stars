@@ -8,10 +8,10 @@ mod.description = "A cozy and simple camping mod"
 mod.license = "MIT"
 mod.authors = "Lumynity Studios"
 
-loomx.loom_version = "1.18-SNAPSHOT"
+loomx.loom_version = "1.19-SNAPSHOT"
 deps.fabric_loader = "0.20.1"
 deps.kotlin = "1.14.4+kotlin.2.5.0"
-deps.corelibs = "0.3.47b"
+deps.corelibs = "1.0.2b"
 
 ["1.20.1"]
 mod.mc_compat = "1.20.1"

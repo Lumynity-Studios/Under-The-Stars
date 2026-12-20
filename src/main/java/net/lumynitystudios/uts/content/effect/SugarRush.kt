@@ -1,7 +1,6 @@
 package net.lumynitystudios.uts.content.effect
 
-import net.justmili.mcl.v2.lib.util.common.Maths.randomBoolean
-import net.justmili.mcl.v2.lib.util.common.Maths.randomInt
+import net.justmili.mcl.v1.common.util.Maths
 import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.LivingEntity
@@ -11,11 +10,11 @@ import java.util.*
 class SugarRush : MobEffect(MobEffectCategory.NEUTRAL, 0xE3E8EC) {
 
     override fun addAttributeModifiers(entity: LivingEntity, map: AttributeMap, amplifier: Int) {
-        var speedLevel = randomInt(0, 1)
-        var hasteLevel = randomInt(0, 1)
+        var speedLevel = Maths.randomInt(0, 1)
+        var hasteLevel = Maths.randomInt(0, 1)
 
         if (speedLevel == 1 && hasteLevel == 1) {
-            if (randomBoolean()) {
+            if (Maths.randomBoolean()) {
                 speedLevel = 0
             } else {
                 hasteLevel = 0

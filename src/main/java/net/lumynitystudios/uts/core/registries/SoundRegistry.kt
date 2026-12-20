@@ -1,6 +1,6 @@
 package net.lumynitystudios.uts.core.registries
 
-import net.justmili.mcl.v1.lib.util.common.RegistryUtil
+import net.justmili.mcl.v1.common.resources.util.RegistryUtil
 import net.lumynitystudios.uts.core.references.UTSSoundIds
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.sounds.SoundEvent

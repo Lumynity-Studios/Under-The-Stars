@@ -1,8 +1,8 @@
 package net.lumynitystudios.uts;
 
 import net.fabricmc.api.ModInitializer;
-import net.justmili.mcl.v1.lib.util.ModUtil;
-import net.justmili.mcl.v1.lib.util.common.IdUtil;
+import net.justmili.mcl.v1.common.resources.util.IdUtil;
+import net.justmili.mcl.v1.common.util.ModUtil;
 import net.lumynitystudios.uts.core.registries.*;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;

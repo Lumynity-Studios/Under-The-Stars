@@ -1,6 +1,6 @@
 package net.lumynitystudios.uts.core.registries
 
-import net.justmili.mcl.v1.lib.util.common.RegistryUtil
+import net.justmili.mcl.v1.common.resources.util.RegistryUtil
 import net.lumynitystudios.uts.UnderTheStars
 import net.lumynitystudios.uts.content.effect.SugarRush
 import net.minecraft.world.effect.MobEffect

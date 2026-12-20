@@ -1,7 +1,7 @@
 package net.lumynitystudios.uts.core.registries
 
-import net.justmili.mcl.v1.lib.reference.BlockItemId
-import net.justmili.mcl.v1.lib.util.common.RegistryUtil
+import net.justmili.mcl.v1.common.reference.BlockItemId
+import net.justmili.mcl.v1.common.resources.util.RegistryUtil
 import net.lumynitystudios.uts.content.block.SmoreBlock
 import net.lumynitystudios.uts.content.item.*
 import net.lumynitystudios.uts.core.references.UTSBlockItemIds

@@ -1,8 +1,7 @@
 package net.lumynitystudios.uts.content.block
 
-import net.justmili.mcl.v1.lib.util.common.EntityUtil.applyEffect
-import net.justmili.mcl.v1.lib.util.common.Sounds.getBlockPch
-import net.justmili.mcl.v1.lib.util.common.Sounds.getBlockVol
+import net.justmili.mcl.v1.common.world.util.EntityUtil
+import net.justmili.mcl.v1.common.world.util.Sounds
 import net.lumynitystudios.uts.core.registries.EffectRegistry
 import net.lumynitystudios.uts.core.registries.ItemRegistry
 import net.minecraft.advancements.CriteriaTriggers
@@ -76,7 +75,7 @@ class SmoreBlock(properties: Properties) : Block(properties) {
             if (count < 3) {
                 if (!isClientSide) {
                     level.setBlock(pos, state.setValue(SMORES, count + 1), 3)
-                    level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, getBlockVol(SoundType.WOOL), getBlockPch(SoundType.WOOL))
+                    level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, Sounds.getBlockVol(SoundType.WOOL), Sounds.getBlockPch(SoundType.WOOL))
                     if (!player.abilities.instabuild) stack.shrink(1)
                 }
                 return InteractionResult.sidedSuccess(isClientSide)
@@ -98,7 +97,7 @@ class SmoreBlock(properties: Properties) : Block(properties) {
 
             // Food, effect, adv trigger and stat awards
             player.getFoodData().eat(NUTRITION, SATURATION)
-            if (!player.hasEffect(EffectRegistry.SUGAR_RUSH)) applyEffect(player, EffectRegistry.SUGAR_RUSH, 6000, 0)
+            if (!player.hasEffect(EffectRegistry.SUGAR_RUSH)) EntityUtil.applyEffect(player, EffectRegistry.SUGAR_RUSH, 6000, 0)
 
             CriteriaTriggers.CONSUME_ITEM.trigger(player as ServerPlayer, stack)
             player.awardStat(Stats.ITEM_USED.get(ItemRegistry.SMORE)) // Yes, give player item used reward for this

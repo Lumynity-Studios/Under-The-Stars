@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:husbandry/tame_an_animal",
+  "criteria": {
+    "tame_parrot_with_biscuit": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.under_the_stars.husbandry.tame_parrot_with_biscuit.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "under_the_stars:biscuit"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.under_the_stars.husbandry.tame_parrot_with_biscuit.title"
+    }
+  },
+  "requirements": [
+    [
+      "tame_parrot_with_biscuit"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

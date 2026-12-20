@@ -1,7 +1,7 @@
 package net.lumynitystudios.uts.core.datagen.providers
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput
-import net.justmili.mcl.v1.api.datagen.provider.FabricBiomeProvider
+import net.justmili.mcl.v1.common.datagen.provider.FabricBiomeProvider
 import net.lumynitystudios.uts.core.references.UTSBiomeIds
 import net.lumynitystudios.uts.core.references.UTSFeatureIds
 import net.minecraft.core.HolderLookup
@@ -21,7 +21,7 @@ class UTSBiomeProvider(output: FabricDataOutput, registries: CompletableFuture<H
             biome.temperature(0.75f)
             biome.humidity(0.85f) // downfall
 
-            biome.overworldGeneration()
+            biome.sharedOverworldGeneration(true, false, true, true, false, false, true, true, true, true, true)
             biome.generation {
                 it.addCarver(Carving.AIR, Carvers.CAVE)
                 it.addCarver(Carving.AIR, Carvers.CAVE_EXTRA_UNDERGROUND)

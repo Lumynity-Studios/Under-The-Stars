@@ -5,9 +5,7 @@
 
 # TODO
 - Finish Datagen
-  - Biome provider
-  - Feature provider
-  - Structure provider (redo structures first)
+  - Add item and block tag datagen
   - Loot table provider
 - Replace int timer in mallows on sticks with proper nbt data so it's per-item, not per-item-instance (ItemUtil)
 - Add animations and particles to mallows on sticks for cooking (stick arm out and rotate item over campfire, ease adjust by distance from it)

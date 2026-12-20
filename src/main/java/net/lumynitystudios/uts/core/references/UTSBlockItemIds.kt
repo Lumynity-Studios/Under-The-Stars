@@ -1,6 +1,6 @@
 package net.lumynitystudios.uts.core.references
 
-import net.justmili.mcl.v1.lib.reference.BlockItemId
+import net.justmili.mcl.v1.common.reference.BlockItemId
 import net.lumynitystudios.uts.UnderTheStars
 
 object UTSBlockItemIds {

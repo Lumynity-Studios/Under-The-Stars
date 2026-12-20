@@ -1,6 +1,6 @@
 package net.lumynitystudios.uts.content.mechanics.gameplay
 
-import net.justmili.mcl.v1.lib.util.common.Text
+import net.justmili.mcl.v1.common.network.util.Text
 import net.lumynitystudios.uts.core.references.client.UTSLangKeyIds
 import net.lumynitystudios.uts.core.registries.EffectRegistry
 import net.minecraft.server.level.ServerPlayer

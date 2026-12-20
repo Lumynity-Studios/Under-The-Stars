@@ -1,8 +1,8 @@
 package net.lumynitystudios.uts.core.registries
 
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents
-import net.justmili.mcl.v1.api.event.server.AdvancementEvents
-import net.justmili.mcl.v1.api.event.server.TickEvents
+import net.justmili.mcl.v1.common.events.AdvancementEvents
+import net.justmili.mcl.v1.common.events.TickEvents
 import net.lumynitystudios.uts.content.block.SleepingBag
 import net.lumynitystudios.uts.content.mechanics.advancement.HiddenAdvs
 import net.lumynitystudios.uts.content.mechanics.advancement.StargazingAdv

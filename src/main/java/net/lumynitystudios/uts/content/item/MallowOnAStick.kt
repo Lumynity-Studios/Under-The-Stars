@@ -1,7 +1,7 @@
 package net.lumynitystudios.uts.content.item
 
 import net.justmili.mcl.config.Config
-import net.justmili.mcl.v1.lib.util.common.ItemUtil
+import net.justmili.mcl.v1.common.world.util.ItemUtil
 import net.lumynitystudios.uts.UnderTheStars
 import net.minecraft.tags.BlockTags
 import net.minecraft.world.InteractionResult
