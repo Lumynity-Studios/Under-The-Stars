@@ -6,10 +6,9 @@
 # TODO
 - Finish Datagen
   - Add item and block tag datagen
-  - Loot table provider
-- Replace int timer in mallows on sticks with proper nbt data so it's per-item, not per-item-instance (ItemUtil)
+  - Loot table provider (chests)
 - Add animations and particles to mallows on sticks for cooking (stick arm out and rotate item over campfire, ease adjust by distance from it)
-  - Add burn particles to always appear when holding a burnt marshmallow
+  - Also add burn particles to always appear when holding a burnt marshmallow
 - Set proper and balanced food values for all the food items
 - Add custom sky shader (better stars, constellations, comets/falling stars, slightly rotated sun and moon)
   - Add client config for custom sky shader

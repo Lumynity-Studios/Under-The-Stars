@@ -1,7 +1,6 @@
 package net.lumynitystudios.uts.content.block
 
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents
-import net.justmili.mcl.v1.common.world.util.ItemUtil.give
 import net.justmili.mcl.v1.common.world.util.PlayerUtil
 import net.lumynitystudios.uts.core.references.UTSAdvIds
 import net.minecraft.core.BlockPos
@@ -12,7 +11,6 @@ import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.DyeColor
-import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.*
@@ -44,7 +42,6 @@ class SleepingBag(properties: Properties, color: DyeColor) : BedBlock(color, pro
         if (player is ServerPlayer) {
             level.removeBlock(pos.relative(getConnectedDirection(state)), false)
             level.removeBlock(pos, false)
-            player.give(ItemStack(this))
         }
         return InteractionResult.sidedSuccess(level.isClientSide)
     }

@@ -13,18 +13,18 @@
           "type": "minecraft:item",
           "conditions": [
             {
-              "block": "underthestars:green_sleeping_bag",
+              "block": "under_the_stars:brown_sleeping_bag",
               "condition": "minecraft:block_state_property",
               "properties": {
-                "part": "head"
+                "part": "foot"
               }
             }
           ],
-          "name": "underthestars:green_sleeping_bag"
+          "name": "under_the_stars:brown_sleeping_bag"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "underthestars:blocks/green_sleeping_bag"
+  "random_sequence": "under_the_stars:blocks/brown_sleeping_bag"
 }

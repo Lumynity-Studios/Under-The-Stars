@@ -17,7 +17,7 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(UTSBiomeProvider::new);
         pack.addProvider(UTSFeatureProvider::new);
         pack.addProvider(UTSStructureProvider::new);
-        // TODO: loot datagen
+        pack.addProvider(UTSLootProvider::new);
         pack.addProvider(UTSRecipeProvider::new);
         pack.addProvider(UTSAdvProvider::new);
     }

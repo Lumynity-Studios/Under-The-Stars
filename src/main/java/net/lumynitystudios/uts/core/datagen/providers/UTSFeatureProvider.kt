@@ -1,7 +1,7 @@
 package net.lumynitystudios.uts.core.datagen.providers
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput
-import net.justmili.mcl.v1.common.datagen.provider.FabricFeatureProvider
+import net.justmili.mcl.v1.common.datagen.provider.MFeatureProvider
 import net.justmili.mcl.v1.common.datagen.provider.FeatureBootstrap
 import net.lumynitystudios.uts.core.references.UTSFeatureIds
 import net.minecraft.core.BlockPos
@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.placement.*
 import java.util.OptionalInt
 import java.util.concurrent.CompletableFuture
 
-class UTSFeatureProvider(output: FabricDataOutput, registries: CompletableFuture<HolderLookup.Provider>) : FabricFeatureProvider(output, registries) {
+class UTSFeatureProvider(output: FabricDataOutput, registries: CompletableFuture<HolderLookup.Provider>) : MFeatureProvider(output, registries) {
 
     class UTSFeatureBootstrap : FeatureBootstrap {
 

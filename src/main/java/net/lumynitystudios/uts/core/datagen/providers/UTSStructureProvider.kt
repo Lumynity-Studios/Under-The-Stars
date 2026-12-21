@@ -2,7 +2,7 @@ package net.lumynitystudios.uts.core.datagen.providers
 
 import com.mojang.datafixers.util.Pair
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput
-import net.justmili.mcl.v1.common.datagen.provider.FabricStructureProvider
+import net.justmili.mcl.v1.common.datagen.provider.MStructureProvider
 import net.justmili.mcl.v1.common.datagen.provider.StructureBootstrap
 import net.lumynitystudios.uts.UnderTheStars
 import net.lumynitystudios.uts.core.references.UTSStructureIds
@@ -29,7 +29,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import java.util.Optional
 import java.util.concurrent.CompletableFuture
 
-class UTSStructureProvider(output: FabricDataOutput, registries: CompletableFuture<HolderLookup.Provider>) : FabricStructureProvider(output, registries) {
+class UTSStructureProvider(output: FabricDataOutput, registries: CompletableFuture<HolderLookup.Provider>) : MStructureProvider(output, registries) {
 
     class UTSStructureBootstrap : StructureBootstrap {
 

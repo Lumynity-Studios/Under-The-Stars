@@ -1,35 +1,26 @@
 package net.lumynitystudios.uts.core.datagen.providers
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput
-import net.justmili.mcl.v1.common.datagen.provider.FabricBiomeProvider
+import net.justmili.mcl.v1.common.datagen.provider.MBiomeProvider
 import net.lumynitystudios.uts.core.references.UTSBiomeIds
 import net.lumynitystudios.uts.core.references.UTSFeatureIds
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.worldgen.BiomeDefaultFeatures
-import net.minecraft.data.worldgen.Carvers
 import net.minecraft.data.worldgen.placement.VegetationPlacements
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.level.levelgen.GenerationStep
-import net.minecraft.world.level.levelgen.GenerationStep.Carving
 import java.util.concurrent.CompletableFuture
 
-class UTSBiomeProvider(output: FabricDataOutput, registries: CompletableFuture<HolderLookup.Provider>) : FabricBiomeProvider(output, registries) {
+class UTSBiomeProvider(output: FabricDataOutput, registries: CompletableFuture<HolderLookup.Provider>) : MBiomeProvider(output, registries) {
 
     override fun generateBiomes(builder: BiomeBuilder) {
         builder.add(UTSBiomeIds.OLD_GROWTH_OAK) { biome ->
             biome.temperature(0.75f)
             biome.humidity(0.85f) // downfall
 
-            biome.sharedOverworldGeneration(true, false, true, true, false, false, true, true, true, true, true)
+            biome.sharedOverworldGeneration(surfaceFreezing = true, lavaLakesSurface = false, lavaLakesUnderground = true, waterSprings = true, lavaSprings = false, canyons = false, caves = true, extraCaves = true, crystalFormations = true, monsterRooms = true, undergroundVariety = true)
             biome.generation {
-                it.addCarver(Carving.AIR, Carvers.CAVE)
-                it.addCarver(Carving.AIR, Carvers.CAVE_EXTRA_UNDERGROUND)
-                it.addCarver(Carving.AIR, Carvers.CANYON)
-                BiomeDefaultFeatures.addDefaultCrystalFormations(it)
-                BiomeDefaultFeatures.addDefaultMonsterRoom(it)
-                BiomeDefaultFeatures.addDefaultUndergroundVariety(it)
-                BiomeDefaultFeatures.addSurfaceFreezing(it)
                 BiomeDefaultFeatures.addMossyStoneBlock(it)
                 BiomeDefaultFeatures.addDefaultOres(it)
                 BiomeDefaultFeatures.addDefaultSoftDisks(it)

@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "net.justmili.mcl.core.mixin",
+  "package": "net.lumynitystudios.uts.core.mixin",
   "compatibilityLevel": "${java}",
   "minVersion": "0.8",
   "mixinextras": {

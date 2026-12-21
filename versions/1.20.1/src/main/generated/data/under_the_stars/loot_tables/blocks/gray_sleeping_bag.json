@@ -13,18 +13,18 @@
           "type": "minecraft:item",
           "conditions": [
             {
-              "block": "underthestars:magenta_sleeping_bag",
+              "block": "under_the_stars:gray_sleeping_bag",
               "condition": "minecraft:block_state_property",
               "properties": {
-                "part": "head"
+                "part": "foot"
               }
             }
           ],
-          "name": "underthestars:magenta_sleeping_bag"
+          "name": "under_the_stars:gray_sleeping_bag"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "underthestars:blocks/magenta_sleeping_bag"
+  "random_sequence": "under_the_stars:blocks/gray_sleeping_bag"
 }

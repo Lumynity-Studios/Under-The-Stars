@@ -25,6 +25,8 @@ class UTSAdvProvider(output: FabricDataOutput) : FabricAdvancementProvider(outpu
         val animalTame = AdvDatagen.getVanilla("husbandry/tame_an_animal")
         val catchFish = AdvDatagen.getVanilla("husbandry/fishy_business")
 
+        // TODO: Add recipe awards
+
         // Place campfire
         val campfire = AdvDatagen.create(adventure, Items.CAMPFIRE, UTSLangKeyIds.PLACE_CAMPFIRE_NAME, UTSLangKeyIds.PLACE_CAMPFIRE_DESC)
             .finish(ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(Blocks.CAMPFIRE), UTSAdvIds.PLACE_CAMPFIRE, "place_campfire", consumer)

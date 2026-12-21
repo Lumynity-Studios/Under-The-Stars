@@ -41,7 +41,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "underthestars:marshmallow",
+          "name": "under_the_stars:marshmallow",
           "weight": 2,
           "quality": 3
         }
@@ -55,12 +55,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "underthestars:marshmallow_on_a_stick",
+          "name": "under_the_stars:marshmallow_on_a_stick",
           "weight": 1,
           "quality": 24
         }
       ]
     }
   ],
-  "random_sequence": "underthestars:chests/lit_campsite"
+  "random_sequence": "under_the_stars:chests/lit_campsite"
 }
