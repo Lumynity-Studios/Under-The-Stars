@@ -30,6 +30,7 @@ class MallowOnAStick(properties: Properties, private val eatResult: Item, privat
             return InteractionResult.sidedSuccess(level.isClientSide)
         }
         data.set(COOK_TICKS, cookTicks - 1)
+        spawnCookParticles()
 
         return InteractionResult.PASS
     }
@@ -37,6 +38,10 @@ class MallowOnAStick(properties: Properties, private val eatResult: Item, privat
     override fun finishUsingItem(stack: ItemStack, level: Level, entity: LivingEntity): ItemStack {
         val original = super.finishUsingItem(stack, level, entity)
         return if (entity is Player && entity.abilities.instabuild) original else ItemStack(eatResult)
+    }
+
+    // TODO: Somehow based on arm and item extension calculate pos and spawn tiny bit of smoke particles
+    fun spawnCookParticles() {
     }
 
     private companion object {

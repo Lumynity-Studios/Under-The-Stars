@@ -34,7 +34,7 @@ class UTSLootProvider(packOutput: PackOutput, registries: CompletableFuture<Hold
     private class ChestLoot(lookup: HolderLookup.Provider) : MLootProviders.ChestLoot(lookup) {
 
         override fun generate(/*? if >= 1.21 {*//*lookup: HolderLookup.Provider, *//*?}*/consumer: BiConsumer</*? if >= 1.21 {*//*ResourceKey<LootTable>*//*?} else {*/ResourceLocation/*?}*/, LootTable.Builder>) {
-
+            // TODO: Code chest loot datagen
         }
     }
 }

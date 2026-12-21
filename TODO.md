@@ -4,12 +4,7 @@
 - Keep TODO updated
 
 # TODO
-- Finish Datagen
-  - Add item and block tag datagen
-  - Loot table provider (chests)
-- Add animations and particles to mallows on sticks for cooking (stick arm out and rotate item over campfire, ease adjust by distance from it)
-  - Also add burn particles to always appear when holding a burnt marshmallow
-- Set proper and balanced food values for all the food items
+- Do TODOs you can Ctrl+Shift+F for in the code
 - Add custom sky shader (better stars, constellations, comets/falling stars, slightly rotated sun and moon)
   - Add client config for custom sky shader
 - [IMPORTANT] Use BluSpring's DataFixerAPI (when finished) to properly port mod id, item ids, advancement ids, and structure ids from 1.2 to 1.3
