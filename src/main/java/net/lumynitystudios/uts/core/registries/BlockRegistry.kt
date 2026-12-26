@@ -54,7 +54,7 @@ object BlockRegistry {
         SMORE = register(UTSBlockItemIds.SMORE) { p -> SmoreBlock(p.mapColor(MapColor.TERRACOTTA_WHITE).strength(0.4f).sound(SoundType.NETHER_WART).noOcclusion().lightLevel { 0 }.isSuffocating { s, g, p -> false }.isViewBlocking { s, g, p -> false }) }
     }
 
-    private fun register(id: BlockItemId, block: Function<BlockBehaviour.Properties, Block>): Block = RegistryUtil.addBlock(id.block().location(), block)
+    private fun register(id: BlockItemId, block: Function<BlockBehaviour.Properties, Block>): Block = RegistryUtil.addBlock(id.block.location(), block)
 
     fun getBags() = arrayOf(WHITE_BAG, LIGHT_GRAY_BAG, GRAY_BAG, BLACK_BAG, BROWN_BAG, RED_BAG, ORANGE_BAG, YELLOW_BAG, LIME_BAG, GREEN_BAG, CYAN_BAG, LIGHT_BLUE_BAG, BLUE_BAG, PURPLE_BAG, MAGENTA_BAG, PINK_BAG)
 }

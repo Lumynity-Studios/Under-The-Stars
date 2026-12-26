@@ -20,6 +20,8 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(UTSLootProvider::new);
         pack.addProvider(UTSRecipeProvider::new);
         pack.addProvider(UTSAdvProvider::new);
+        var blockTags = pack.addProvider(UTSTagProviders.BlockTagProvider::new);
+        pack.addProvider((output, lookup) -> new UTSTagProviders.ItemTagProvider(output, lookup, blockTags.contentsGetter()));
     }
 
     @Override

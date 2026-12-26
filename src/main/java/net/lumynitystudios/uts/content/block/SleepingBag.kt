@@ -1,6 +1,8 @@
 package net.lumynitystudios.uts.content.block
 
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents
+import net.justmili.mcl.v1.common.world.util.ItemUtil.give
+import net.justmili.mcl.v1.common.world.util.LevelUtil.setAir
 import net.justmili.mcl.v1.common.world.util.PlayerUtil
 import net.lumynitystudios.uts.core.references.UTSAdvIds
 import net.minecraft.core.BlockPos
@@ -11,6 +13,7 @@ import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.DyeColor
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.*
@@ -36,12 +39,13 @@ class SleepingBag(properties: Properties, color: DyeColor) : BedBlock(color, pro
 
     override fun newBlockEntity(blockPos: BlockPos, blockState: BlockState): BlockEntity? = null
 
-    override fun use(state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): InteractionResult {
-        if (!player.isShiftKeyDown) return super.use(state, level, pos, player, hand, hit)
+    override fun use(state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hitResult: BlockHitResult): InteractionResult {
+        if (!player.isShiftKeyDown) return super.use(state, level, pos, player, hand, hitResult)
 
         if (player is ServerPlayer) {
-            level.removeBlock(pos.relative(getConnectedDirection(state)), false)
-            level.removeBlock(pos, false)
+            level.setAir(pos.relative(getConnectedDirection(state)), UPDATE_ALL or UPDATE_KNOWN_SHAPE)
+            level.setAir(pos, UPDATE_ALL or UPDATE_KNOWN_SHAPE)
+            player.give(ItemStack(this))
         }
         return InteractionResult.sidedSuccess(level.isClientSide)
     }
@@ -54,8 +58,8 @@ class SleepingBag(properties: Properties, color: DyeColor) : BedBlock(color, pro
         private val HEAD_WEST: VoxelShape = Shapes.or(BAG, box(1.0, 2.0, 2.0, 7.0, 3.0, 14.0))
 
         fun initEvents() {
-            EntitySleepEvents.ALLOW_SETTING_SPAWN.register { player: Player, pos: BlockPos -> !isSleepingBag(player, pos) }
-            EntitySleepEvents.START_SLEEPING.register { entity: LivingEntity, pos: BlockPos ->
+            EntitySleepEvents.ALLOW_SETTING_SPAWN.register { player, pos -> !isSleepingBag(player, pos) }
+            EntitySleepEvents.START_SLEEPING.register { entity, pos ->
                 if (entity !is ServerPlayer) return@register
                 if (!(isSleepingBag(entity, pos) && entity.level().canSeeSky(entity.blockPosition()))) return@register
                 PlayerUtil.grantAdvancement(entity, UTSAdvIds.SLEEPING_BAG)

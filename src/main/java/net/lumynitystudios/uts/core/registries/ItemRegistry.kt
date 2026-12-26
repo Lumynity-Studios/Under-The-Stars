@@ -64,7 +64,7 @@ object ItemRegistry {
         PURPLE_BAG = registerBlockItem(UTSBlockItemIds.PURPLE_BAG, BlockRegistry.PURPLE_BAG)
         MAGENTA_BAG = registerBlockItem(UTSBlockItemIds.MAGENTA_BAG, BlockRegistry.MAGENTA_BAG)
         PINK_BAG = registerBlockItem(UTSBlockItemIds.PINK_BAG, BlockRegistry.PINK_BAG)
-        SMORE = registerItem(UTSBlockItemIds.SMORE.item()) { p -> SmoreBlockItem(p.food(foodProperties(SmoreBlock.NUTRITION, SmoreBlock.SATURATION))) }
+        SMORE = registerItem(UTSBlockItemIds.SMORE.item) { p -> SmoreBlockItem(p.food(foodProperties(SmoreBlock.NUTRITION, SmoreBlock.SATURATION))) }
 
         GELATIN = registerItem(UTSItemIds.GELATIN) { p -> Item(p.food(foodProperties(0, 0f))) }
         MALLOW = registerItem(UTSItemIds.MALLOW) { p -> Item(p.food(foodProperties(0, 0f))) }
@@ -81,6 +81,6 @@ object ItemRegistry {
     }
 
     private fun foodProperties(nut: Int, sat: Float): FoodProperties = FoodProperties.Builder().nutrition(nut).saturationMod(sat / (nut * 2f)).build()
-    private fun registerBlockItem(id: BlockItemId, block: Block): Item = RegistryUtil.addBlockItem(id.block().location(), block)
+    private fun registerBlockItem(id: BlockItemId, block: Block): Item = RegistryUtil.addBlockItem(id.block.location(), block)
     private fun registerItem(id: ResourceKey<Item>, item: Function<Item.Properties, Item>): Item = RegistryUtil.addItem(id.location(), item)
 }

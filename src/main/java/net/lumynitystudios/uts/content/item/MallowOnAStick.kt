@@ -17,24 +17,29 @@ class MallowOnAStick(properties: Properties, private val eatResult: Item, privat
 
     override fun useOn(context: UseOnContext): InteractionResult {
         val level = context.level
+        val isClientSide = level.isClientSide
         val pos = context.clickedPos
         val block = level.getBlockState(pos)
         val player = context.player
 
         // Check if it can be cooked
         if (player == null || nextCookStage == null) return InteractionResult.PASS
-        if (!block.`is`(BlockTags.CAMPFIRES)) return InteractionResult.PASS
+        if (!block.`is`(BlockTags.CAMPFIRES) || !MallowArmExtend.isInReach(player, pos)) return InteractionResult.PASS
 
         // Tick cooking
-        MallowArmExtend.setDistanceSqrBetween(pos, player.blockPosition())
+        MallowArmExtend.setTarget(player, pos)
         val data = ItemUtil.customDataOf(context.itemInHand)
         val cookTicks = data.get(COOK_TICKS, cookTime)
         if (cookTicks <= 0) {
             context.player?.let { ItemUtil.useHeldWithResult(it, context.hand, nextCookStage) }
-            return InteractionResult.sidedSuccess(level.isClientSide)
+            return InteractionResult.sidedSuccess(isClientSide)
         }
         data.set(COOK_TICKS, cookTicks - 1)
-        spawnCookParticles(level)
+
+        if (isClientSide) {
+            val pos = MallowArmExtend.getMallowPos()
+            level.addParticle(ParticleTypes.SMOKE, pos.x, pos.y + 0.1, pos.z, 0.0, 0.02, 0.0)
+        }
 
         return InteractionResult.PASS
     }
@@ -42,12 +47,6 @@ class MallowOnAStick(properties: Properties, private val eatResult: Item, privat
     override fun finishUsingItem(stack: ItemStack, level: Level, entity: LivingEntity): ItemStack {
         val original = super.finishUsingItem(stack, level, entity)
         return if (entity is Player && entity.abilities.instabuild) original else ItemStack(eatResult)
-    }
-
-    fun spawnCookParticles(level: Level) {
-        if (!level.isClientSide) return
-        val pos = MallowArmExtend.getMallowPos()
-        level.addParticle(ParticleTypes.SMOKE, pos.x.toDouble(), pos.y + 0.1, pos.z.toDouble(), 0.0, 0.02, 0.0)
     }
 
     private companion object {

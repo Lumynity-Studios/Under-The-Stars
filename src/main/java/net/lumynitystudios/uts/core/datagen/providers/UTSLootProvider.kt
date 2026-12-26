@@ -23,7 +23,7 @@ class UTSLootProvider(packOutput: PackOutput, registries: CompletableFuture<Hold
 
         override fun generate() {
             for (bag in BlockRegistry.getBags()) {
-                add(bag) { createSinglePropConditionTable(bag, BedBlock.PART, BedPart.FOOT) }
+                add(bag) { createSinglePropConditionTable(bag, BedBlock.PART, BedPart.HEAD) }
             }
         }
 

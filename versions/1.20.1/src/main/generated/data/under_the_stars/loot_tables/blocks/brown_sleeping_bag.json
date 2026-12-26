@@ -16,7 +16,7 @@
               "block": "under_the_stars:brown_sleeping_bag",
               "condition": "minecraft:block_state_property",
               "properties": {
-                "part": "foot"
+                "part": "head"
               }
             }
           ],

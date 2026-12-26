@@ -22,7 +22,7 @@ object ClientEventRegistry {
             it.addModels(UTSModelIds.HAND_COOKED_MALLOW_ON_STICK)
             it.addModels(UTSModelIds.HAND_BURNED_MALLOW_ON_STICK)
         }
-        ItemRenderEvents.MODIFY_MODEL.register { stack, original, _, context -> ItemModelSwap.checkAndSwap(stack, original, context) }
+        ItemRenderEvents.MODIFY_MODEL.register { stack, original, _, context -> ItemModelSwap.checkAndSwap(stack, original, context) ?: original }
 
         HumanoidPoseEvents.POSE_ARM.register { _, state, armModel, arm -> MallowArmExtend.extendArm(state, armModel, arm) }
         HumanoidPoseEvents.POSE_HELD_ITEM.register { pose, _, stack, _ -> MallowArmExtend.extendItem(pose, stack) }
